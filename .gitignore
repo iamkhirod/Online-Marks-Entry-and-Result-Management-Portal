@@ -23,3 +23,8 @@ venv/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+QuantView-AI/
+docs/
+REFERENCE_PROJECT_ANALYSIS.md
+

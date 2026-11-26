@@ -3,8 +3,14 @@ SAERAS — Smart Academic Evaluation & Result Analytics System
 Full REST API & Web Application Server
 """
 import os
+import sys
 import io
 import openpyxl
+
+BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
+
 from flask import Flask, request, jsonify, send_from_directory, send_file
 from flask_cors import CORS
 
@@ -12,7 +18,7 @@ from database import db, hash_password
 from grading import calculate_grade, calculate_sgpa, calculate_cgpa, GRADE_MAP
 from excel_handler import extract_rows_from_file, process_bulk_marks
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(BACKEND_DIR)
 app = Flask(__name__, static_folder=BASE_DIR)
 CORS(app)
 
@@ -27,6 +33,10 @@ def index():
 @app.route("/app.html")
 def app_dashboard():
     return send_from_directory(BASE_DIR, "app.html")
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory(os.path.join(BASE_DIR, "images"), "outr_logo.png", mimetype="image/png")
 
 @app.route("/css/<path:filename>")
 def serve_css(filename):
